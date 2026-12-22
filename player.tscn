@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://0p2sa5l3kvwq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_2uk1f"]
+
+[sub_resource type="Gradient" id="Gradient_sh265"]
+offsets = PackedFloat32Array(0, 0.31666666, 0.76666665, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.4072853, 0.24499312, 0.5080652, 1, 0.86667305, 0.7415555, 0.6123012, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q6jor"]
+gradient = SubResource("Gradient_sh265")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_04fkm"]
+radius = 54.00926
+
+[node name="player" type="CharacterBody2D" unique_id=1845271168]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=390899601]
+position = Vector2(-3.1251383, 16.625008)
+scale = Vector2(99.86282, 98.75002)
+mesh = SubResource("SphereMesh_2uk1f")
+texture = SubResource("GradientTexture1D_q6jor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245497232]
+position = Vector2(-5, 17)
+shape = SubResource("CircleShape2D_04fkm")
