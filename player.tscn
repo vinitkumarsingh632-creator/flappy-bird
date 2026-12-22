@@ -10,16 +10,24 @@ colors = PackedColorArray(0, 0, 0, 1, 0.4072853, 0.24499312, 0.5080652, 1, 0.866
 gradient = SubResource("Gradient_sh265")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_04fkm"]
-radius = 54.00926
+radius = 52.072674
 
 [node name="player" type="CharacterBody2D" unique_id=1845271168]
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=390899601]
-position = Vector2(-3.1251383, 16.625008)
+position = Vector2(55.874855, 53.37501)
 scale = Vector2(99.86282, 98.75002)
 mesh = SubResource("SphereMesh_2uk1f")
 texture = SubResource("GradientTexture1D_q6jor")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245497232]
-position = Vector2(-5, 17)
+position = Vector2(53.999992, 53.750004)
 shape = SubResource("CircleShape2D_04fkm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1916200478]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=203738622]
+position = Vector2(53.999992, 53.750004)
+shape = SubResource("CircleShape2D_04fkm")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

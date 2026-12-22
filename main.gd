@@ -12,21 +12,27 @@ func _ready() -> void:
 	var reversedPipe = pipe.instantiate()
 	reversedPipe.rotation_degrees = 180.0
 	reversedPipe.position.x = x + 77
-	reversedPipe.position.y =float( y - 300)
+	reversedPipe.position.y =float( y - 250)
 	add_child(instance)
 	add_child(reversedPipe)
 	instance.get_node("boundary").screen_exited.connect(_screen_exited.bind(instance))
 	reversedPipe.get_node("boundary").screen_exited.connect(_screen_exited.bind(reversedPipe))
-	obstacles.append([instance,reversedPipe])
+	obstacles.append(instance)
+	obstacles.append(reversedPipe)
 
 func _screen_exited(node):
-	obstacles.erase(node)
 	node.queue_free()
+	obstacles.erase(node)
+	
 	print("Something removed")
 	print(obstacles.size())
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if(1150-obstacles[obstacles.size() - 1][0].position.x > 700):
+	if $player.position.y <= 0:
+		$player.position.y = 0
+	if $player.position.y > 689:
+		get_tree().quit()
+	if(1150-obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
 		var x = randf_range(1200.0,1200 + 100)
 		var y = randf_range(344.5 * 0.6,344.5 *1.4)
@@ -35,16 +41,16 @@ func _physics_process(delta: float) -> void:
 		var reversedPipe = pipe.instantiate()
 		reversedPipe.rotation_degrees = 180.0
 		reversedPipe.position.x = x + 77
-		reversedPipe.position.y =float( y - 200)
+		reversedPipe.position.y =float( y - 250)
 		add_child(instance)
 		add_child(reversedPipe)
 		instance.get_node("boundary").screen_exited.connect(_screen_exited.bind(instance))
 		reversedPipe.get_node("boundary").screen_exited.connect(_screen_exited.bind(reversedPipe))
-		obstacles.append([instance,reversedPipe])
+		obstacles.append(instance)
+		obstacles.append(reversedPipe)
 	for i in obstacles:
-		i[0].position.x -= 3.33
-		i[1].position.x -= 3.33
-	player.velocity += player.get_gravity() * delta
+		i.position.x -= 5
+	player.velocity += player.get_gravity() * delta * 0.8
 	if Input.is_action_just_pressed("ui_accept"):
-		player.velocity.y = -600
+		player.velocity.y = -500
 	player.move_and_slide()

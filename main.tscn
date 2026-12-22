@@ -13,7 +13,7 @@ position = Vector2(115, 99)
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1954430736]
 z_index = -1
 repeat_size = Vector2(1166, 0)
-autoscroll = Vector2(-200, 0)
+autoscroll = Vector2(-300, 0)
 
 [node name="ColorRect" type="TextureRect" parent="Parallax2D" unique_id=311545790]
 offset_right = 1166.0
