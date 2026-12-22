@@ -54,3 +54,73 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		player.velocity.y = -500
 	player.move_and_slide()
+
+func _weights():
+	return{
+		"w_h":[
+			[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
+			[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
+			[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
+			[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)]
+		],
+		"b_h":[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
+		"w_o":[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
+		"b_o":randf_range(-1,1),
+		"fitness":0.0,
+		"alive":false
+	}
+func _forward(dic,input):
+	var phase1 = []
+	for i in range(4):
+		var w1 = dic["w_h"][i][0] * input[0]
+		var w2 = dic["w_h"][i][1] * input[1]
+		var w3 = dic["w_h"][i][2] * input[2]
+		phase1.append(tanh(w1+w2+w3+dic["b_h"][i]))
+	var w1 = dic["w_o"][0] * phase1[0]
+	var w2 = dic["w_o"][1] * phase1[1]
+	var w3 = dic["w_o"][2] * phase1[2]
+	var w4 = dic["w_o"][3] * phase1[3]
+	return tanh(w1+w2+w4+w3+dic["b_o"])
+func _mutation(dic):
+	var child = _duplicates(dic)
+	for i in range(4):
+		for z in range(3):
+			if randf() < 0.25:
+				child["w_h"][i][z] += randf_range(-0.3,0.3)
+		if randf() <0.25:
+			child["b_h"][i] += randf_range(-0.3,0.3)
+		if randf() < 0.25:
+			child["w_o"][i] += randf_range(-0.3,0.3)
+	if randf() < 0.25:
+		child["b_o"] += randf_range(-0.3,0.3)
+	return child
+func _duplicates(dic):
+	return {
+		"w_h":dic["w_h"].duplicate(true),
+		"b_h":dic["b_h"].duplicate(),
+		"w_o":dic["w_o"].duplicate(),
+		"b_o":dic["b_o"],
+		"fitness":dic["fitness"],
+		"alive":dic["alive"]
+	}
+func _crossover(a,b):
+	var child = _weights()
+	for i in range(4):
+		for z in range(3):
+			if randf() < 0.5:
+				child["w_h"][i][z] = a["w_h"][i][z]
+			else:
+				child["w_h"][i][z] = b["w_h"][i][z]
+		if randf() < 0.5:
+			child["b_h"][i] = a["b_h"][i]
+		else:
+			child["b_h"][i] = b["b_h"][i]
+		if randf() < 0.5:
+			child["w_o"][i] = a["w_o"][i]
+		else:
+			child["w_o"][i] = b["w_o"][i]
+	if randf() < 0.5:
+		child["b_o"] = a["b_o"]
+	else:
+		child["b_o"] = b["b_o"]
+	return child
