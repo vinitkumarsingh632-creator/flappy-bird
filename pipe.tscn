@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://yr3ee1xyrkiy"]
 
+[ext_resource type="Script" uid="uid://d0vpchl61cd53" path="res://pipe.gd" id="1_78010"]
 [ext_resource type="Texture2D" uid="uid://ctod45g44a3oo" path="res://pipe.webp" id="1_bepn3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04fkm"]
 size = Vector2(72.25, 552)
 
 [node name="pipe" type="StaticBody2D" unique_id=209693566]
+script = ExtResource("1_78010")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=316918261]
 offset_left = 1.0
@@ -16,3 +18,7 @@ texture = ExtResource("1_bepn3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=26190016]
 position = Vector2(40.875, 280)
 shape = SubResource("RectangleShape2D_04fkm")
+
+[node name="boundary" type="VisibleOnScreenNotifier2D" parent="." unique_id=522524950]
+position = Vector2(16, 0)
+rect = Rect2(-10, 3, 68, 551)
