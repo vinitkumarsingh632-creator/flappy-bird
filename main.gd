@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		var any_alive = false
 	
 		for i in range(50):
-			if !population[i].alive:
+			if !population[i].alive or timer > 4:
 				continue
 			any_alive = true
 			var target_obstacle = null
@@ -74,7 +74,12 @@ func _physics_process(delta: float) -> void:
 			var next_gen = _end_generation()
 			_spawn(next_gen)
 			generation+=1
-			#print(generation)
+			print(generation)
+			population.sort_custom(sort)
+			print(population[0].weights)
+	else:
+		
+		print(population[0].weights)
 	if obstacles.is_empty() or (1150 - obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
 		var x = 1200
@@ -175,6 +180,7 @@ func _spawn(next_gen):
 		population.append(player)
 	
 func _end_generation():
+	timer = 0.0
 	population.sort_custom(sort)
 	var next_gen = []
 	for i in range(1):
