@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="flappy-bird (4.7)"
-run/main_scene="uid://df5kcbay64u2d"
+run/main_scene="uid://ppsmi27u0q01"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

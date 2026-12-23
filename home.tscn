@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ppsmi27u0q01"]
+
+[ext_resource type="Script" uid="uid://b62yv0u66lagw" path="res://home.gd" id="1_o1ld7"]
+[ext_resource type="Texture2D" uid="uid://bypnauvhnlc6q" path="res://forest.webp" id="1_tt30a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3pqv"]
+
+[sub_resource type="SystemFont" id="SystemFont_hqtel"]
+font_names = PackedStringArray("Bodoni MT")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweqy"]
+bg_color = Color(0.34406695, 0.08158779, 0.21813764, 1)
+
+[node name="Control" type="Control" unique_id=871744424]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o1ld7")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1273754821]
+modulate = Color(0.48032728, 0.48032728, 0.48032728, 1)
+material = SubResource("ShaderMaterial_i3pqv")
+layout_mode = 0
+offset_right = 1162.0
+offset_bottom = 666.0
+texture = ExtResource("1_tt30a")
+
+[node name="Label" type="Label" parent="." unique_id=1825030183]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_top = 99.00001
+offset_right = 77.0
+offset_bottom = 187.0
+grow_horizontal = 2
+scale = Vector2(1.3025005, 1.4)
+theme_override_fonts/font = SubResource("SystemFont_hqtel")
+theme_override_font_sizes/font_size = 70
+text = "Flappy"
+
+[node name="Label2" type="Label" parent="." unique_id=22060925]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 216.0
+offset_right = 681.0
+offset_bottom = 298.0
+theme_override_font_sizes/font_size = 50
+text = "Bird"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1371572119]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 409.0
+offset_right = 287.0
+offset_bottom = 483.0
+scale = Vector2(2.1599998, 1.6800001)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_sweqy")
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="." unique_id=776143935]
+layout_mode = 0
+offset_left = 668.0
+offset_top = 404.0
+offset_right = 855.0
+offset_bottom = 478.0
+scale = Vector2(2.1599998, 1.6800001)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_sweqy")
+text = "WATCH AI"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

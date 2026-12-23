@@ -1,5 +1,6 @@
 extends Node2D
 var pipe = preload("res://pipe.tscn")
+var player = "user"
 var character = preload("res://player.tscn")
 var generation = 1
 var obstacles = []
@@ -54,9 +55,7 @@ func _process_loop(delta):
 			generation+=1
 			print(generation)
 			population.sort_custom(sort)
-	else:
-		
-		print(population[0].weights)
+	
 func _ready() -> void:
 	var x = randf_range(1150/2.0,1150 - 100)
 	var y = randf_range(344.5 * 0.6,344.5 *1.4)
@@ -73,7 +72,11 @@ func _ready() -> void:
 	reversedPipe.get_node("boundary").screen_exited.connect(_screen_exited.bind(reversedPipe))
 	obstacles.append(instance)
 	obstacles.append(reversedPipe)
-	_ready_prod()
+	if player == "bot":
+		_ready_prod()
+	else:
+		var player = character.instantiate()
+		add_child(player)
 func _screen_exited(node):
 	node.queue_free()
 	obstacles.erase(node)
@@ -116,7 +119,11 @@ func _trained_model():
 			if output > 0.0:
 				population[0].velocity.y = -400
 func _physics_process(delta: float) -> void:
-	_trained_model()
+	if player == "bot":
+		_trained_model()
+	else:
+		if Input.is_action_just_pressed("ui_accept"):
+			$"player".velocity.y = -500
 	
 	if obstacles.is_empty() or (1150 - obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
@@ -229,3 +236,5 @@ func _end_generation():
 		var child = _crossover(parentA,parentB)
 		next_gen.append(_mutation(child))
 	return next_gen
+func _restart():
+	get_tree().reload_current_scene()
