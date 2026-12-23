@@ -1,7 +1,10 @@
 extends Node2D
 var pipe = preload("res://pipe.tscn")
-@onready var player = $"player"
+var character = preload("res://player.tscn")
+
 var obstacles = []
+var population = []
+var timer = 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var x = randf_range(1150/2.0,1150 - 100)
@@ -19,19 +22,21 @@ func _ready() -> void:
 	reversedPipe.get_node("boundary").screen_exited.connect(_screen_exited.bind(reversedPipe))
 	obstacles.append(instance)
 	obstacles.append(reversedPipe)
+	for i in range(50):
+		var weight = _weights()
+		var player = character.instantiate()
+		player.position.y = randf_range(100,500)
+		add_child(player)
+		player.weights = weight
+		population.append(player)
 
 func _screen_exited(node):
 	node.queue_free()
 	obstacles.erase(node)
-	
-	print("Something removed")
 	print(obstacles.size())
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _physics_process(delta: float) -> void:
-	if $player.position.y <= 0:
-		$player.position.y = 0
-	if $player.position.y > 689:
-		get_tree().quit()
+	
 	if(1150-obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
 		var x = randf_range(1200.0,1200 + 100)
@@ -50,10 +55,6 @@ func _physics_process(delta: float) -> void:
 		obstacles.append(reversedPipe)
 	for i in obstacles:
 		i.position.x -= 5
-	player.velocity += player.get_gravity() * delta * 0.8
-	if Input.is_action_just_pressed("ui_accept"):
-		player.velocity.y = -500
-	player.move_and_slide()
 
 func _weights():
 	return{
@@ -65,9 +66,7 @@ func _weights():
 		],
 		"b_h":[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
 		"w_o":[randf_range(-1,1),randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)],
-		"b_o":randf_range(-1,1),
-		"fitness":0.0,
-		"alive":false
+		"b_o":randf_range(-1,1)
 	}
 func _forward(dic,input):
 	var phase1 = []
@@ -99,9 +98,7 @@ func _duplicates(dic):
 		"w_h":dic["w_h"].duplicate(true),
 		"b_h":dic["b_h"].duplicate(),
 		"w_o":dic["w_o"].duplicate(),
-		"b_o":dic["b_o"],
-		"fitness":dic["fitness"],
-		"alive":dic["alive"]
+		"b_o":dic["b_o"]
 	}
 func _crossover(a,b):
 	var child = _weights()
@@ -124,3 +121,20 @@ func _crossover(a,b):
 	else:
 		child["b_o"] = b["b_o"]
 	return child
+func sort(a,b):
+	return a.fitness > b.fitness
+func _spawn():
+	for i in population:
+		i.queue_free()
+	population.queue_free()
+func _end_generation():
+	population.sort_custom(sort)
+	var next_gen = []
+	for i in range(5):
+		next_gen.append(_duplicates(population[i]))
+	for i in range(45):
+		var parentA = population[randi_range(0,9)]
+		var parentB = population[randi_range(0,9)]
+		var child = _crossover(parentA,parentB)
+		next_gen.append(_mutation(child))
+	return next_gen
