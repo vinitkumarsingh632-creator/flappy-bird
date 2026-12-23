@@ -12,4 +12,8 @@ func _physics_process(delta: float) -> void:
 	velocity += get_gravity() * delta
 	if(position.y > 689):
 		alive = false
+	if position.y < 0:
+		position.y = 0
+	if position.x < 0:
+		alive = false
 	move_and_slide()

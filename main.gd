@@ -1,7 +1,7 @@
 extends Node2D
 var pipe = preload("res://pipe.tscn")
 var character = preload("res://player.tscn")
-
+var generation = 1
 var obstacles = []
 var population = []
 var timer = 0.0
@@ -33,13 +33,51 @@ func _ready() -> void:
 func _screen_exited(node):
 	node.queue_free()
 	obstacles.erase(node)
-	print(obstacles.size())
 
 func _physics_process(delta: float) -> void:
+	if generation < 200:
+		var any_alive = false
 	
-	if(1150-obstacles[obstacles.size() - 1].position.x > 700):
+		for i in range(50):
+			if !population[i].alive:
+				continue
+			any_alive = true
+			var target_obstacle = null
+			var closest_distance = INF
+
+			for obstacle in obstacles:
+				if !is_instance_valid(obstacle):
+					continue
+
+				var distance = obstacle.position.x - population[i].position.x
+
+				if distance >= 0 and distance < closest_distance:
+					closest_distance = distance
+					target_obstacle = obstacle
+
+			if target_obstacle == null:
+				continue
+
+			var relative_x = target_obstacle.position.x - population[i].position.x
+			var relative_y = target_obstacle.position.y - population[i].position.y
+			var velocity = population[i].velocity.y
+
+			var output = _forward(population[i].weights, [
+				relative_x / 1150.0,
+				relative_y / 648.0,
+				velocity / 600.0
+			])
+			population[i].fitness += delta
+			if output > 0.0:
+				population[i].velocity.y = -400
+		if any_alive == false:
+			var next_gen = _end_generation()
+			_spawn(next_gen)
+			generation+=1
+			#print(generation)
+	if obstacles.is_empty() or (1150 - obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
-		var x = randf_range(1200.0,1200 + 100)
+		var x = 1200
 		var y = randf_range(344.5 * 0.6,344.5 *1.4)
 		instance.position.x = x
 		instance.position.y = y
@@ -123,18 +161,27 @@ func _crossover(a,b):
 	return child
 func sort(a,b):
 	return a.fitness > b.fitness
-func _spawn():
+func _spawn(next_gen):
 	for i in population:
 		i.queue_free()
-	population.queue_free()
+	population.clear()
+	for i in range(50):
+		
+		var weight = next_gen[i]
+		var player = character.instantiate()
+		player.position.y = randf_range(100,500)
+		add_child(player)
+		player.weights = weight
+		population.append(player)
+	
 func _end_generation():
 	population.sort_custom(sort)
 	var next_gen = []
-	for i in range(5):
-		next_gen.append(_duplicates(population[i]))
-	for i in range(45):
-		var parentA = population[randi_range(0,9)]
-		var parentB = population[randi_range(0,9)]
+	for i in range(1):
+		next_gen.append(_duplicates(population[i].weights))
+	for i in range(49):
+		var parentA = population[randi_range(0,3)].weights
+		var parentB = population[randi_range(0,3)].weights
 		var child = _crossover(parentA,parentB)
 		next_gen.append(_mutation(child))
 	return next_gen
