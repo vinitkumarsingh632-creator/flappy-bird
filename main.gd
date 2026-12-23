@@ -3,7 +3,8 @@ var pipe = preload("res://pipe.tscn")
 var character = preload("res://player.tscn")
 var generation = 1
 var obstacles = []
-var weights = { "w_h": [[-0.45707653069437, 0.35969650379221, -0.68018763697417], [-1.07385910711039, -1.21810580082798, -0.18584734449995], [1.23838948106755, -0.97306987472593, -0.32374970132012], [-0.65674031425762, 0.84429604192896, -0.1372302014198]], "b_h": [-0.61086526951586, 0.75408541344678, -0.21733899444682, 0.01572012628396], "w_o": [-0.53919550612236, 0.3224870693551, 0.13988794324029, -0.82323137807715], "b_o": 0.8852548939435 }
+var weights = { "w_h": [[1.0466737671655, 0.30772017624958, -0.41956374880248], [-0.14366165854155, -0.64454051556483, 0.22126869768456], [-1.14270381187194, 0.79631589836199, -0.17606787504265], [0.00041690405546, -0.93616752946333, -0.21517147509881]], "b_h": [-0.40708577631011, -0.58806093240856, 0.4870585366012, 0.08214576229507], "w_o": [-0.80938851926424, 0.65923376883949, -0.95507327434158, 0.50216142158397], "b_o": 0.43534179134949 }
+
 
 var production = true
 var population = []
@@ -17,6 +18,8 @@ func _process_loop(delta):
 			if !population[i].alive or timer > 4:
 				continue
 			any_alive = true
+			if population[i].fitness > 60:
+				print(population[i].weights)
 			var target_obstacle = null
 			var closest_distance = INF
 
@@ -51,7 +54,6 @@ func _process_loop(delta):
 			generation+=1
 			print(generation)
 			population.sort_custom(sort)
-			print(population[0].weights)
 	else:
 		
 		print(population[0].weights)
@@ -71,14 +73,16 @@ func _ready() -> void:
 	reversedPipe.get_node("boundary").screen_exited.connect(_screen_exited.bind(reversedPipe))
 	obstacles.append(instance)
 	obstacles.append(reversedPipe)
-	var player = character.instantiate()
-	player.position.y = randf_range(100,500)
-	add_child(player)
-	population.append(player)
+	_ready_prod()
 func _screen_exited(node):
 	node.queue_free()
 	obstacles.erase(node)
-
+func _ready_prod():
+	var player = character.instantiate()
+	player.position.y = randf_range(100,500)
+	add_child(player)
+	player.weights = weights
+	population.append(player)
 func _ready_dev():
 	for i in range(50):
 		var weight = _weights()
@@ -87,19 +91,18 @@ func _ready_dev():
 		add_child(player)
 		player.weights = weight
 		population.append(player)
+func _trained_model():
+		var target_obstacle = null
+		var closest_distance = INF
+		for obstacle in obstacles:
+			if !is_instance_valid(obstacle):
+				continue
 
-func _physics_process(delta: float) -> void:
-	var target_obstacle = null
-	var closest_distance = INF
-	for obstacle in obstacles:
-		if !is_instance_valid(obstacle):
-			continue
+			var distance = obstacle.position.x - population[0].position.x
 
-		var distance = obstacle.position.x - population[0].position.x
-
-		if distance >= 0 and distance < closest_distance:
-			closest_distance = distance
-			target_obstacle = obstacle
+			if distance >= 0 and distance < closest_distance:
+				closest_distance = distance
+				target_obstacle = obstacle
 		if( target_obstacle != null):
 			var relative_x = target_obstacle.position.x - population[0].position.x
 			var relative_y = target_obstacle.position.y - population[0].position.y
@@ -112,6 +115,8 @@ func _physics_process(delta: float) -> void:
 			])
 			if output > 0.0:
 				population[0].velocity.y = -400
+func _physics_process(delta: float) -> void:
+	_trained_model()
 	
 	if obstacles.is_empty() or (1150 - obstacles[obstacles.size() - 1].position.x > 700):
 		var instance = pipe.instantiate()
