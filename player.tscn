@@ -1,38 +1,108 @@
 [gd_scene format=3 uid="uid://0p2sa5l3kvwq"]
 
 [ext_resource type="Script" uid="uid://dtwl44jrkaaaa" path="res://player.gd" id="1_4flbx"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_2uk1f"]
-
-[sub_resource type="Gradient" id="Gradient_sh265"]
-offsets = PackedFloat32Array(0, 0.31666666, 0.76666665, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.4072853, 0.24499312, 0.5080652, 1, 0.86667305, 0.7415555, 0.6123012, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_q6jor"]
-gradient = SubResource("Gradient_sh265")
+[ext_resource type="Texture2D" uid="uid://ct6epj8ldlo1s" path="res://birds.png" id="2_onrkg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_04fkm"]
-radius = 52.072674
+radius = 58.30952
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(0, 0, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(383, 0, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(766, 0, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(1149, 0, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(1532, 0, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(0, 350, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(383, 350, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(766, 350, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(1149, 350, 383, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(1532, 350, 383, 350)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4flbx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}]
 
 [node name="player" type="CharacterBody2D" unique_id=1845271168]
 collision_layer = 4
 script = ExtResource("1_4flbx")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=390899601]
-position = Vector2(55.874855, 53.37501)
-scale = Vector2(99.86282, 98.75002)
-mesh = SubResource("SphereMesh_2uk1f")
-texture = SubResource("GradientTexture1D_q6jor")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245497232]
-position = Vector2(53.999992, 53.750004)
-shape = SubResource("CircleShape2D_04fkm")
-
 [node name="Area2D" type="Area2D" parent="." unique_id=1916200478]
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=203738622]
-position = Vector2(53.999992, 53.750004)
+position = Vector2(65, 62)
+shape = SubResource("CircleShape2D_04fkm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1311607537]
+position = Vector2(81, 68)
+scale = Vector2(0.32555482, 0.31000003)
+sprite_frames = SubResource("SpriteFrames_4flbx")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084146019]
+position = Vector2(63, 58)
 shape = SubResource("CircleShape2D_04fkm")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
