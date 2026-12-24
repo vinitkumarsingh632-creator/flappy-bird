@@ -4,8 +4,9 @@ var player = "user"
 var character = preload("res://player.tscn")
 var generation = 1
 var obstacles = []
+var main = preload("res://main.tscn")
 var weights = { "w_h": [[1.0466737671655, 0.30772017624958, -0.41956374880248], [-0.14366165854155, -0.64454051556483, 0.22126869768456], [-1.14270381187194, 0.79631589836199, -0.17606787504265], [0.00041690405546, -0.93616752946333, -0.21517147509881]], "b_h": [-0.40708577631011, -0.58806093240856, 0.4870585366012, 0.08214576229507], "w_o": [-0.80938851926424, 0.65923376883949, -0.95507327434158, 0.50216142158397], "b_o": 0.43534179134949 }
-
+var home = preload("res://home.tscn")
 
 var production = true
 var population = []
@@ -122,7 +123,9 @@ func _physics_process(delta: float) -> void:
 	if player == "bot":
 		_trained_model()
 	else:
-		if Input.is_action_just_pressed("ui_accept"):
+		if $player.alive == false and player == "user":
+			$retry.visible = true
+		if Input.is_action_just_pressed("ui_accept") and $player.alive:
 			$"player".velocity.y = -500
 	
 	if obstacles.is_empty() or (1150 - obstacles[obstacles.size() - 1].position.x > 700):
@@ -236,5 +239,18 @@ func _end_generation():
 		var child = _crossover(parentA,parentB)
 		next_gen.append(_mutation(child))
 	return next_gen
-func _restart():
-	get_tree().reload_current_scene()
+
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://home.tscn")
+
+
+
+	
+
+
+func _on_retry_pressed() -> void:
+	var scene = main.instantiate()
+	scene.player = player
+	get_tree().change_scene_to_node(scene)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df5kcbay64u2d"]
 
 [ext_resource type="Script" uid="uid://dvc68n1cuoh1w" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ct55csyp5kdha" path="res://retry.png" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cq7eq2jindu3w" path="res://flappy-bird.jpg" id="3_h2yge"]
 
 [node name="main" type="Node2D" unique_id=1265797085]
@@ -15,3 +16,30 @@ autoscroll = Vector2(-300, 0)
 offset_right = 1166.0
 offset_bottom = 689.0
 texture = ExtResource("3_h2yge")
+
+[node name="Button" type="Button" parent="." unique_id=1957604995]
+offset_left = 13.0
+offset_top = 8.0
+offset_right = 126.0
+offset_bottom = 64.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 40
+text = "Back"
+
+[node name="retry" type="TextureButton" parent="." unique_id=764094189]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 405.0
+offset_top = 113.0
+offset_right = 698.0
+offset_bottom = 366.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_1bvp3")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]

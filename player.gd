@@ -16,5 +16,4 @@ func _physics_process(delta: float) -> void:
 		position.y = 0
 	if position.x < -19:
 		alive = false
-		print("faaah")
 	move_and_slide()
